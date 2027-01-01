@@ -6,8 +6,9 @@
   var calm = window.matchMedia("(prefers-reduced-motion: reduce)");
   var clamp = function (v) { return Math.min(1, Math.max(0, v)); }, span = function (p, a, b) { return clamp((p - a) / (b - a)); };
   var online = location.protocol === "https:"; // TikTok only works on a public https site
+  function saved(src) { return (C.savedPhotos || []).indexOf(src.split("/").pop()) >= 0; }
   // Only asks for photos listed under savedPhotos in config.js, so missing ones never cause 404 errors.
-  function ifThere(src, yes, no) { if ((C.savedPhotos || []).indexOf(src.split("/").pop()) < 0) { if (no) no(); return; } var i = new Image(); i.onload = yes; i.onerror = no || null; i.src = src; }
+  function ifThere(src, yes, no) { if (!saved(src)) { if (no) no(); return; } var i = new Image(); i.onload = yes; i.onerror = no || null; i.src = src; }
   function setImage(i) { return C.setImages ? C.setImages[i] : "img/set-" + (i + 1) + ".webp"; }
 
   /* ---------- The film: scroll position drives the 3D and the words ---------- */
@@ -76,6 +77,8 @@
       f.addEventListener("load", function () { setTimeout(function () { f.classList.add("ready"); }, 900); }); box.appendChild(f);
     });
   }
+  // A saved photo shows at once. Without one, TikTok shows its own cover picture.
+  C.work.forEach(function (w, i) { var file = "photos/work-" + (i + 1) + ".jpg"; if (!w.image && saved(file)) w.image = file; });
   // Until TikTok's picture arrives (or where it is blocked) the tile is a finished cover of its own.
   $("photos").innerHTML = C.work.map(function (w) {
     return '<figure><div class="shot" style="--tone:' + esc(w.tone || "#c92a72") + '">' + (w.image ? '<img src="' + esc(w.image) + '" alt="' + esc(w.title) + '" loading="lazy">' :
@@ -83,9 +86,7 @@
       '</div><a class="cover-link" target="_blank" rel="noopener" href="https://www.tiktok.com/@__clawsbydips__/video/' + esc(w.id) + '" aria-label="Watch ' + esc(w.title) + ' on TikTok"></a><figcaption><b>' + esc(w.title) + '</b><a class="text-link" href="#book" data-service="' + esc(w.service) + '">Book this</a></figcaption></figure>';
   }).join("");
   [].forEach.call($("photos").children, function (f, i) { 
-    var w = C.work[i], box = f.querySelector(".shot"), file = "photos/work-" + (i + 1) + ".jpg"; if (w.image) return;
-    // A saved photo wins. Without one, TikTok shows its own cover picture.
-    ifThere(file, function () { box.innerHTML = '<img src="' + file + '" alt="' + esc(w.title) + '">'; }, function () { cover(box, w.id, w.title); });
+    var w = C.work[i]; if (!w.image) cover(f.querySelector(".shot"), w.id, w.title);
   });
   ifThere(C.deepaPhoto, function () { $("deepa-photo").innerHTML = '<img src="' + esc(C.deepaPhoto) + '" alt="Deepa Shrestha">'; }, function () {
     $("deepa-photo").innerHTML = "<strong>Deepa Shrestha</strong><span>Founder and nail educator</span>"; cover($("deepa-photo"), C.deepaPost, "Photo of Deepa Shrestha");

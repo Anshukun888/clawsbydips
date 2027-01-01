@@ -12,7 +12,7 @@ window.CLAWS = {
 
   // Photos you have saved in the photos folder. Add each file name here and it appears.
   // For example: ["logo.png", "deepa.jpg", "work-1.jpg", "work-2.jpg"]
-  savedPhotos: [],
+  savedPhotos: ["deepa.jpg", "work-1.jpg", "work-2.jpg", "work-3.jpg", "work-4.jpg", "work-5.jpg", "work-6.jpg", "work-7.jpg", "work-8.jpg"],
 
   // phone:    the number people call
   // whatsapp: where the booking message goes (977 + number, no + or spaces)
@@ -118,7 +118,7 @@ window.CLAWS = {
   googlePlace: "ChIJQ4dkwRAZ6zkRn0eVWsw9u5Y",
 
   // Photo in Meet Deepa. Save a photo as photos/deepa.jpg and add it to savedPhotos above.
-  // Until then the live site shows this photo post from her own TikTok.
+  // If it isn't listed there, the live site shows this photo post from her own TikTok.
   deepaPhoto: "photos/deepa.jpg",
   deepaPost: "7722388405169949953"
 };

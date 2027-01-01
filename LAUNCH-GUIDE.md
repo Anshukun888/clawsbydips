@@ -97,11 +97,11 @@ Use Cloudflare. Vercel also works, but its free plan does not allow business web
 - **Any photo you add:** after saving it in `photos`, add its file name to `savedPhotos` in `js/config.js`, for example `savedPhotos: ["logo.png", "work-1.jpg"]`. It doesn't show until it is listed there
 - **Price:** `["Gel extension"]` becomes `["Gel extension", "Rs 2,500"]`
 - **Hours:** `hours: ""` becomes `hours: "Every day, 9 am to 7 pm"`
-- **Her work:** each picture is the cover of a TikTok video. Change the list under `work` in `js/config.js`. To use your own photos, save them as `photos/work-1.jpg` to `photos/work-8.jpg` and list them in `savedPhotos`
+- **Her work:** each picture is the cover of a TikTok video, saved as `photos/work-1.jpg` to `photos/work-8.jpg`. To change one, save a new picture under the same name and change its line under `work` in `js/config.js`
 - **Reviews:** under `reviews` in `js/config.js`. Use real Google reviews only, with the customer's name. Each line is one card, and the cards move by themselves every 1.5 seconds. The five cards now are parts of two reviews, so swap them as new ones come in
 - **Logo:** save the file as `photos/logo.png`. List it in `savedPhotos` and it appears in the header and footer
-- **Photo in Meet Deepa:** save a photo as `photos/deepa.jpg`. List it in `savedPhotos` and it replaces the TikTok photo
-- **TikTok pictures (her work and Deepa's photo):** they only show on a public https address. TikTok blocks them on `127.0.0.1`
+- **Photo in Meet Deepa:** this is `photos/deepa.jpg`. Save a new photo under the same name to change it
+- **Without a saved picture:** if you take a work picture or Deepa's photo out of `savedPhotos`, the site loads it from TikTok instead. That is slower and only works on a public https address
 - **Map pins:** `pin` in each branch moves the Google map. The picture behind it (`mapImage`) is a map from OpenStreetMap, so keep its credit line. Hadigaun and Chakrapath point to the landmark across the road, so ask Deepa for the exact spots
 
 After any change, upload the `website` folder again. With GitHub and Vercel, a push updates the site by itself.

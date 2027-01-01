@@ -71,7 +71,7 @@ Use Cloudflare. Vercel also works, but its free plan does not allow business web
 
 **Vercel (Pro plan)**
 1. Put the whole `clawsbydips` folder in a GitHub repository.
-2. In Vercel, import that repository. Set **Root Directory** to `website` and **Framework Preset** to **Other**. Leave the build command empty. Deploy.
+2. In Vercel, import that repository. Leave the settings as they are and deploy. The `vercel.json` at the top of the repository tells Vercel to use the `website` folder.
 
 **After either one**
 1. Open the address on a phone and make one full test booking.
